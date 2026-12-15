@@ -1,0 +1,38 @@
+name: HoloBoards
+version: '${version}'
+main: de.holoboards.HoloBoards
+api-version: '26.2'
+description: Floating leaderboards (kills, deaths, playtime) and custom holograms
+commands:
+  hologram:
+    description: Create and edit holograms and leaderboards
+    usage: /hologram help
+    aliases: [holo, hb]
+    permission: holoboards.admin
+  kills:
+    description: Open the top kills ranking
+    usage: /kills
+    permission: holoboards.leaderboard
+  deaths:
+    description: Open the top deaths ranking
+    usage: /deaths
+    permission: holoboards.leaderboard
+  playtime:
+    description: Open the top playtime ranking
+    usage: /playtime
+    permission: holoboards.leaderboard
+  menu:
+    description: Open an info menu
+    usage: /menu [id]
+    aliases: [holomenu]
+    permission: holoboards.menu
+permissions:
+  holoboards.leaderboard:
+    description: Allows /kills, /deaths and /playtime
+    default: true
+  holoboards.menu:
+    description: Allows /menu
+    default: true
+  holoboards.admin:
+    description: Allows creating and editing holograms
+    default: op

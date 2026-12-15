@@ -1,0 +1,103 @@
+# ======================================================================
+#  HoloBoards - config.yml
+#  Floating leaderboards (kills, deaths, playtime) and custom holograms.
+#  Create and edit holograms in-game with /holo (see /holo help).
+#  Texts use MiniMessage (<red>, <bold>, <gradient:#ff0000:#ffff00>) or &-codes.
+#  After changes: /holo reload
+# ======================================================================
+
+prefix: "<dark_gray>[<aqua>Holo<dark_gray>] <gray>"
+
+# How often the leaderboards are recalculated (seconds).
+# Stats of players who are online are always live; offline players are read from the stats files.
+refresh-seconds: 60
+
+# What counts as a kill?  PLAYER = player kills only, MOB = mob kills only, ALL = both
+kills-source: PLAYER
+
+# Playtime format. Placeholders: {d} days, {h} hours, {m} minutes, {th} total hours
+playtime-format: "{d}d {h}h"
+
+# Players with less than this value are not listed (0 would list everybody)
+min-value: 1
+
+# Players that never show up in the leaderboards (names, e.g. staff or test accounts)
+excluded-players: []
+
+# Empty lines above and below the text of a leaderboard (makes the board a bit taller)
+padding-lines: 1
+
+# Look of NEW holograms (change later per hologram with /holo scale, /holo width, ...)
+# Roughly: 1 pixel of line width = 0.025 blocks at scale 1. 140 px * 0.85 scale = about 3 blocks wide.
+look:
+  scale: 0.85
+  line-width: 140
+  background: default      # default | none | #AARRGGBB
+  shadow: false
+  billboard: center        # center = always faces the player, fixed = stays in place
+
+# Default texts of NEW leaderboards. Row placeholders:
+#   <rank> <rankcolor> (gold/silver/bronze/gray) <name> <value>
+# Footer placeholders: <seconds> (refresh interval), <online>, <max>
+defaults:
+  kills:
+    title: "<bold><gradient:#ff2d2d:#ff9a00:#fff04f>TOP KILLS</gradient></bold>"
+    subtitle: "<dark_gray><strikethrough>                    </strikethrough>"
+    footer: "<gray>Updates every <seconds>s"
+    format: "<rankcolor>#<rank> <white><name> <dark_gray>- <red><value>"
+    empty-format: "<dark_gray>#<rank> ---"
+  deaths:
+    title: "<bold><gradient:#7b2cff:#ff2dd1:#ff2d55>TOP DEATHS</gradient></bold>"
+    subtitle: "<dark_gray><strikethrough>                    </strikethrough>"
+    footer: "<gray>Updates every <seconds>s"
+    format: "<rankcolor>#<rank> <white><name> <dark_gray>- <light_purple><value>"
+    empty-format: "<dark_gray>#<rank> ---"
+  playtime:
+    title: "<bold><gradient:#00e5ff:#00ff9d:#b6ff00>TOP PLAYTIME</gradient></bold>"
+    subtitle: "<dark_gray><strikethrough>                    </strikethrough>"
+    footer: "<gray>Updates every <seconds>s"
+    format: "<rankcolor>#<rank> <white><name> <dark_gray>- <aqua><value>"
+    empty-format: "<dark_gray>#<rank> ---"
+
+# ----------------------------------------------------------------------
+# RANKING GUIS  (/kills, /deaths, /playtime) - 54 slots, best player top-left
+# Slots 1-45 show the players (45 per page), the bottom row has the page arrows
+# and, in the middle, your own head with your own rank.
+# Name/lore placeholders: <rank> <rankcolor> <name> <label> <valuecolor> <value>
+# ----------------------------------------------------------------------
+gui:
+  max-players: 500                      # how many players the rankings list (45 per page)
+  filler: BLACK_STAINED_GLASS_PANE      # bottom row decoration
+  playtime-format: "{d}d {h}h {m}m"     # playtime in the GUIs and menu placeholders
+  titles:
+    kills: "<dark_gray>Top Kills <gray>(<page>/<pages>)"
+    deaths: "<dark_gray>Top Deaths <gray>(<page>/<pages>)"
+    playtime: "<dark_gray>Top Playtime <gray>(<page>/<pages>)"
+  labels:
+    kills: "Kills"
+    deaths: "Deaths"
+    playtime: "Playtime"
+  value-colors:
+    kills: "<red>"
+    deaths: "<light_purple>"
+    playtime: "<aqua>"
+  player-name: "<rankcolor>#<rank> <white><name>"
+  player-lore:
+    - "<gray><label>: <valuecolor><value>"
+    - "<gray>Rank: <rankcolor>#<rank>"
+  own-name: "<yellow>Your position <dark_gray>- <rankcolor>#<rank>"
+  own-lore:
+    - "<gray><label>: <valuecolor><value>"
+    - "<gray>Rank: <rankcolor>#<rank>"
+  own-unranked: "<gray>You are not ranked yet"
+  prev-name: "<yellow>Previous page"
+  next-name: "<yellow>Next page"
+
+# ----------------------------------------------------------------------
+# CUSTOM MENUS  (/menu <id>) - create and edit them with /holo menu ...
+# Every custom hologram automatically gets a menu with the same id that shows all of its lines.
+# ----------------------------------------------------------------------
+menu:
+  default-title: "<gold><bold>Information"
+  default-rows: 3
+  mirror-material: PAPER                # icon of the item that shows the hologram text
