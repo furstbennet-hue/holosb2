@@ -1,6 +1,7 @@
 package de.holoboards;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 
@@ -38,6 +39,11 @@ final class Texts {
 
     static Component parse(String text, TagResolver... resolvers) {
         return MM.deserialize(legacyToMini(text == null ? "" : text), resolvers);
+    }
+
+    /** Turns off Minecraft's default italics for item names and lore, unless italic was set explicitly. */
+    static Component noItalic(Component component) {
+        return component.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
     }
 
     static String stripTags(String text) {
